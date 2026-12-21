@@ -21,8 +21,9 @@ const Specialoffers = () => {
               Our dedication to detail and excellence in research & development ensures best quality and comfort
            </p>
            <div className="mt-11 flex flex-wrap gap-4 ">
-             <Button label='Shop !!!' iconURL={arrowRight}/>
-             <Button label="Learn More" backgroundColor='bg-white'
+             {/* Link both actions to existing sections. */}
+             <Button href="#products" label="Shop now" iconURL={arrowRight}/>
+             <Button href="#about-us" label="Learn More" backgroundColor='bg-white'
               borderColor='border-slate-gray' textColor='text-slate-gray'/>
            </div>
       </div>

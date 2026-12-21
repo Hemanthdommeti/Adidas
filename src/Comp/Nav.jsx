@@ -19,9 +19,21 @@ const Nav = () => {
                 </li>
             ))}
           </ul>
-          <div className="hidden max-lg:block">
-            <img src={hamburger} alt="hamburger" width={25} height={25}/>
-          </div>
+          {/* Mobile navigation uses native outside-click and Escape dismissal. */}
+          <button type="button" aria-label="Open navigation" popoverTarget="shop-menu"
+            className="p-2 lg:hidden">
+            <img src={hamburger} alt="" width={25} height={25}/>
+          </button>
+          <nav popover="auto" id="shop-menu" aria-label="Mobile"
+            className="fixed m-0 w-48 rounded-xl p-2 shadow-lg top-20 right-6 bg-white text-slate-gray lg:hidden">
+            {navLinks.map(item => (
+              <a key={item.href} href={item.href}
+                className="block rounded-lg px-4 py-3 hover:bg-pale-blue"
+                onClick={event => event.currentTarget.closest('[popover]').hidePopover()}>
+                {item.label}
+              </a>
+            ))}
+          </nav>
         </nav>
     </header>
   )

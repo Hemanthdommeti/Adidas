@@ -1,8 +1,10 @@
 import React from 'react'
 
-const Button = ({label, iconURL,backgroundColor, textColor, borderColor, fullWidth}) => {
+// Use links for section navigation and keep form actions as buttons.
+const Button = ({href, label, iconURL,backgroundColor, textColor, borderColor, fullWidth}) => {
+  const Control = href ? 'a' : 'button'
   return (
-    <button className={`flex justify-center items-center gap-2 
+    <Control href={href} className={`inline-flex transition-opacity hover:opacity-85 justify-center items-center gap-2 
      px-7 py-4 border font-montserrat text-lg 
      leading-none ${
       backgroundColor 
@@ -11,7 +13,7 @@ const Button = ({label, iconURL,backgroundColor, textColor, borderColor, fullWid
         {iconURL && <img src={iconURL} alt="arrow right icon"
          className="ml-2 rounded-full w-5 h-5"/> }
 
-    </button>
+    </Control>
     
   )
 }

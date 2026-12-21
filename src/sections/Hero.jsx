@@ -23,7 +23,8 @@ const Hero = () => {
             >Discover stylish Nike arrivals, Going Going GONE, Quitters 
             never win, Just Do It
            </p>
-           <Button label="Shop now" iconURL={arrowRight}/>
+           {/* Jump to the collection on this page. */}
+           <Button href="#products" label="Shop now" iconURL={arrowRight}/>
            <div className="flex justify-start items-start 
              flex-wrap w-full gap-16 mt-20">
              {statistics.map((stat)=>(
@@ -43,9 +44,9 @@ const Hero = () => {
             width={610} height={500} className="object-contain relative z-10" />
             <div className="flex sm:gap-6 gap-4 absolute -bottom-[5%]
              sm:left-[10%] max-sm:px-6">
-                {shoes.map((shoe)=>(
-                    <div key={shoe}>
-                        <ShoeCard imgURL={shoe}
+                {shoes.map((shoe, index)=>(
+                    <div key={shoe.bigShoe}>
+                        <ShoeCard number={index + 1} imgURL={shoe}
                             changeBigShoeImage={(shoe)=>setBigShoeImg(shoe)}
                             bigShoeImg={bigShoeImg}  
                         />

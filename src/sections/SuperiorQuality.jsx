@@ -20,7 +20,8 @@ const SuperiorQuality = () => {
               Our dedication to detail and excellence in research & development ensures best quality and comfort
            </p>
            <div className="mt-11">
-             <Button label="View Details" />
+             {/* Take visitors to the product list. */}
+             <Button href="#products" label="View products" />
            </div>
       </div>
       <div className="flex-1 flex justify-center items-center">
